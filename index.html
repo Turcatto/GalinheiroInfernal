@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galinheiro Infernal</title>
-<meta name="claude:search" content="Jogo de tiro em primeira pessoa retrô, inspirado em Doom e Quake, com sátira da história do Brasil. Usa galinhas como armas e viaja de 1500 até Brasília hoje, em sete cidades, cada uma com mapa e chefe fictício, mais duas fases bônus sobre a polarização. Tem menus, dificuldades, loja e recorde. Joga-se com teclado e mouse ou toque.">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Jogo de tiro retrô com galinhas como armas, numa sátira da história do Brasil.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14121f">
+<link rel="icon" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/icone-iphone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Galinheiro">
+<style>@font-face{font-family:'Pixelify Sans';font-weight:500;font-display:swap;src:url(lib/pixelify-500.woff2) format('woff2')}@font-face{font-family:'Pixelify Sans';font-weight:700;font-display:swap;src:url(lib/pixelify-700.woff2) format('woff2')}/* números mais fáceis de ler */@font-face{font-family:'Pixelify Sans';font-weight:500;font-display:swap;unicode-range:U+30-39;src:url(lib/numeros.woff2) format('woff2')}@font-face{font-family:'Pixelify Sans';font-weight:700;font-display:swap;unicode-range:U+30-39;src:url(lib/numeros.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:dark;--ouro:#f2c14e;--sangue:#b8323c;--noite:#14121f;--osso:#fff3d6}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--noite);color:var(--osso);font-family:'Pixelify Sans',monospace;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -96,7 +104,7 @@ body:not(.emjogo) :is(#mira,#aviso,#hud,#topo,#stick,#comida,#radar,#chefe,#paus
 <canvas id="radar" width="100" height="100"></canvas><div id="chefe"><span id="chefenome">O Excelentíssimo</span><div><i id="chefevida"></i></div></div>
 <button class="bt" id="fogo">Atirar</button><button class="bt" id="pulo">Pular</button><button class="bt" id="troca">Trocar</button><button class="bt" id="esq">Esquiva</button><button class="bt" id="bicada">Bicada</button><button class="bt" id="camera">Câmera</button><button class="bt" id="pisao">Pisão</button>
 <div id="treino" hidden><span id="treinotxt"></span><div><i id="treinobarra"></i></div><button id="pulatreino">Pular treino</button></div>
-<section class="menu" id="inicio"><h1>Galinheiro Infernal</h1><p><b>Capítulo 1: Brasil</b><br>Quinhentos anos de poder. Uma galinha contra todos.</p><nav><button class="p" id="retomar" hidden></button><button class="p" data-abre="nova">Nova partida</button><button data-abre="bonus">Fases bônus</button><button data-abre="album">Aconteceu mesmo</button><button data-abre="ajuda">Como jogar</button><button data-abre="opcoes">Opções</button></nav><p id="recorde"></p></section>
+<section class="menu" id="inicio"><h1>Galinheiro Infernal</h1><p><b>Capítulo 1: Brasil</b><br>Quinhentos anos de poder. Uma galinha contra todos.</p><nav><button class="p" id="retomar" hidden></button><button class="p" data-abre="nova">Nova partida</button><button data-abre="bonus">Fases bônus</button><button data-abre="album">Aconteceu mesmo</button><button data-abre="ajuda">Como jogar</button><button data-abre="opcoes">Opções</button><button id="instalar" hidden>Instalar jogo</button></nav><p id="recorde"></p></section>
 <section class="menu" id="nova" hidden><h2>Nova partida</h2><p>Brasília, hoje. O Alto Conselho confisca as suas galinhas “por risco de cacarejo subversivo”.</p><p>No depósito, você descobre o segredo: o Conselho manda no Brasil há quinhentos anos. Só troca de chapéu.</p><p>Então uma das galinhas bota um ovo que faz tique-taque. É o <b>ovo do tempo</b>, e ele leva vocês para 1500, onde tudo começou.</p><div class="lado" id="difs"></div><p id="difdesc"></p><nav><button class="p" id="comecar">Começar</button><button data-volta>Voltar</button></nav></section>
 <section class="menu" id="bonus" hidden><h2>A praça da polarização</h2><p>No meio do Brasil há uma praça com dois palcos. Cada lado jura que o problema é o outro. As galinhas discordam dos dois.</p><p>O Cacique Ybytu luta ao seu lado aqui.</p><nav><div id="bonuslista" style="display:grid;gap:10px"></div><button data-volta>Voltar</button></nav></section>
 <section class="menu" id="album" hidden><h2>Aconteceu mesmo</h2><p id="albumconta"></p><div id="albumlista"></div><nav><button data-volta>Voltar</button></nav></section>
@@ -109,13 +117,14 @@ body:not(.emjogo) :is(#mira,#aviso,#hud,#topo,#stick,#comida,#radar,#chefe,#paus
 <div><h3>Inimigos</h3><p>Cada época tem 4 fases e, depois, o chefe.<br>Uns atiram de longe, outros se cobrem com escudo, baú ou bandeja.<br>Os mais rápidos correm em zigue-zague.</p></div>
 <div><h3>Dinheiro</h3><p>Venceu a fase? Corra atrás das notas, em verde no radar, antes que a loja abra. Há mais nos caixotes e marquises. Na loja, as melhorias valem até o fim da partida.</p></div>
 </div><nav><button id="refaz">Refazer o treino</button><button data-volta>Voltar</button></nav></section>
+<section class="menu" id="instala" hidden><h2>Instalar jogo</h2><p id="instalatxt"></p><nav><button class="p" data-volta>Voltar</button></nav></section>
 <section class="menu" id="opcoes" hidden><h2>Opções</h2><label for="o-musica">Música <output></output><input type="range" id="o-musica" min="0" max="100" step="5"></label><label for="o-volume">Efeitos sonoros <output></output><input type="range" id="o-volume" min="0" max="100" step="5"></label><label for="o-sens">Sensibilidade da mira <output></output><input type="range" id="o-sens" min="30" max="250" step="10"></label><label for="o-fov">Campo de visão <output></output><input type="range" id="o-fov" min="65" max="105" step="5"></label><label for="o-res">Nitidez da imagem <output></output><input type="range" id="o-res" min="50" max="150" step="25"></label><nav><button id="o-camera"></button><button data-abre="teclas">Guia das teclas</button><button id="cheia">Tela cheia</button><button data-volta>Voltar</button></nav></section>
 <section class="menu" id="teclas" hidden><h2>Guia das teclas</h2><dl><dt>W A S D</dt><dd>Andar</dd><dt>Mouse</dt><dd>Mirar</dd><dt>Clique</dt><dd>Atirar (segure para repetir)</dd><dt>Botão direito ou F</dt><dd>Bicada: quem cai nela devolve munição</dd><dt>1 2 3</dt><dd>Escolher a arma</dd><dt>Q</dt><dd>Trocar a comida da galinha</dd><dt>Espaço</dt><dd>Pular</dd><dt>Espaço segurado no ar</dt><dd>Planar</dd><dt>C no ar</dt><dd>Pisão: dano em volta e derruba escudos</dd><dt>Shift</dt><dd>Esquiva rápida</dd><dt>V</dt><dd>Trocar entre primeira e terceira pessoa</dd><dt>Alt + Enter</dt><dd>Entrar e sair da tela cheia</dd><dt>P ou Esc</dt><dd>Pausar</dd><dt>Enter</dt><dd>Ir para a loja no fim da fase</dd></dl><nav><button data-volta>Voltar</button></nav></section>
 <section class="menu" id="pausa" hidden><h2>Pausado</h2><p id="pausainfo"></p><nav><button class="p" id="continuar">Continuar</button><button data-abre="opcoes">Opções</button><button data-abre="ajuda">Como jogar</button><button id="recomecar">Recomeçar partida</button><button id="sair">Sair para o menu</button></nav></section>
 <section class="menu" id="historia" hidden><div id="h-linha"></div><h2><span id="h-ano"></span><span id="h-cidade"></span></h2><h3 id="h-titulo"></h3><p id="h-texto"></p><div id="h-chefe"><canvas id="h-retrato" width="96" height="96"></canvas><p><b id="h-nome"></b><br><span id="h-fala"></span></p></div><p id="h-fato"></p><nav><button class="p" id="h-ir">Entrar</button></nav></section>
 <section class="menu" id="loja" hidden><h2>Feira clandestina</h2><p id="caixa"></p><div id="itens"></div><p id="previa"></p><nav><button class="p" id="proxima">Próxima fase</button><button data-abre="opcoes">Opções</button><button id="lojasair">Salvar e sair</button></nav></section>
 <section class="menu" id="fim" hidden><h2 id="fimtitulo"></h2><p id="fimtexto"></p><dl id="placar"></dl><nav><button class="p" id="repetir"></button><button id="outrolado" hidden>Ir para o outro lado</button><button id="denovo">Nova partida</button><button id="fimsair">Sair para o menu</button></nav></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lib/three.min.js"></script>
 <script>
 // ===== CONFIG =====
 const T=4, ALT=1.7;
@@ -932,7 +941,7 @@ document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{veioDe[b.data
 document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=()=>abre(veioDe[telaAtual]||'inicio'));
 addEventListener('keydown',e=>{if(!telaAtual)return;
  if(e.repeat&&(e.code=='Space'||e.code=='Enter'))return e.preventDefault(); // tecla segurada não aciona botão
- if(e.code=='Escape'&&['nova','bonus','album','ajuda','opcoes','teclas'].includes(telaAtual))return abre(veioDe[telaAtual]||'inicio');
+ if(e.code=='Escape'&&['nova','bonus','album','ajuda','opcoes','teclas','instala'].includes(telaAtual))return abre(veioDe[telaAtual]||'inicio');
  if(e.code!='ArrowDown'&&e.code!='ArrowUp'||e.target.type=='range')return;
  const l=[...$(telaAtual).querySelectorAll('button:not([hidden]):not(:disabled)')],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.code=='ArrowDown'?1:i<0?0:-1)+l.length)%l.length]?.focus()});
 function joga(){if(deveGirar()){$('girar').hidden=false;return}vista=false;abre(null);partida=true;rodando=true;mao.visible=true;galinhaMenu.visible=false;if(PC)trava.lock()}
@@ -1145,6 +1154,18 @@ addEventListener('resize',()=>{if(!$('girar').hidden&&innerWidth>innerHeight){$(
 menuInicio();
 const relogio=new THREE.Clock();
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(relogio.getDelta(),.05);if(rodando){atualiza(dt);vigiaDesempenho(dt)}else if(!partida||vista)animaMenu(dt);atualizaAmbiente(dt);desenha(dt)})();
+
+// ===== MÓDULO: INSTALAÇÃO E MODO SEM INTERNET =====
+{const instalado=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,web=/^https?:$/.test(location.protocol),
+  iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;let pedido=null;
+ $('instalar').hidden=instalado;
+ // o navegador avisa quando aceita instalar; guardamos o pedido para o botão
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e});
+ addEventListener('appinstalled',()=>{pedido=null;$('instalar').hidden=true});
+ $('instalar').onclick=async()=>{if(pedido){const p=pedido;pedido=null;p.prompt();return}
+  $('instalatxt').textContent=!web?'A instalação só funciona quando o jogo é aberto por um link da internet, como o do GitHub Pages.':iphone?'No Safari, toque em Compartilhar (o quadrado com a seta para cima) e depois em Adicionar à Tela de Início.':PC?'No Chrome ou no Edge, clique no ícone de instalar, no fim da barra de endereço, ou procure a opção de instalar no menu do navegador. Se o jogo já estiver instalado, abra pelo ícone dele.':'Abra o menu do navegador (⋮) e toque em Instalar app ou Adicionar à tela inicial. Se o jogo já estiver instalado, abra pelo ícone dele.';
+  veioDe.instala='inicio';abre('instala')};
+ if(web&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
 </html>
